@@ -935,16 +935,26 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 ::-webkit-scrollbar{display:none}
 button,a{touch-action:manipulation}
 button:active{scale:.96;transition:scale .08s}
-#splash{position:fixed;inset:0;z-index:99999;background:#0f766e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font:700 28px system-ui,sans-serif;animation:out .4s ease 1.3s forwards}
-#splash img{width:112px;height:112px;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
-#splash span{animation:up .6s ease .35s both}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-@keyframes up{from{transform:translateY(16px);opacity:0}}
-@keyframes out{to{opacity:0;visibility:hidden}}
+#splash{position:fixed;inset:0;z-index:99999;background:#0f766e;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:system-ui,sans-serif;animation:sOut .5s ease 3.7s forwards}
+#splash svg{width:min(72vw,300px);height:auto;overflow:visible}
+#splash .g{stroke:#fff;stroke-opacity:.15;animation:sFade .8s both}
+#splash .bar{fill:#5eead4;transform-box:fill-box;transform-origin:bottom;animation:sGrow .9s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d)}
+#splash .line{fill:none;stroke:#fde047;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:sDraw 1.5s cubic-bezier(.65,0,.35,1) .8s forwards}
+#splash .coin{transform-box:fill-box;transform-origin:center;animation:sCoin .7s cubic-bezier(.34,1.56,.64,1) 2.2s both}
+#splash .ring{fill:none;stroke:#fde047;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:sRing .9s ease-out 2.6s both}
+#splash b{font-size:34px;margin-top:28px;animation:sUp .7s cubic-bezier(.22,1,.36,1) 2.4s both}
+#splash span{opacity:.8;font-size:14px;margin-top:6px;animation:sUp .7s cubic-bezier(.22,1,.36,1) 2.7s both}
+@keyframes sFade{from{opacity:0}}
+@keyframes sGrow{from{transform:scaleY(0)}}
+@keyframes sDraw{to{stroke-dashoffset:0}}
+@keyframes sCoin{from{opacity:0;transform:translateY(-30px) scale(.3)}}
+@keyframes sRing{0%{opacity:0;transform:scale(1)}20%{opacity:.9}100%{opacity:0;transform:scale(2.6)}}
+@keyframes sUp{from{opacity:0;transform:translateY(18px)}}
+@keyframes sOut{to{opacity:0;transform:scale(1.08);visibility:hidden}}
 </style>
 </head>
 <body>
-<div id="splash"><img src="icon-192.png" alt=""><span>MyBank</span></div>
+<div id="splash" onclick="this.remove()"><svg viewBox="0 0 240 180" aria-hidden="true"><line class="g" x1="0" x2="240" y1="50" y2="50"/><line class="g" x1="0" x2="240" y1="90" y2="90"/><line class="g" x1="0" x2="240" y1="130" y2="130"/><line class="g" x1="0" x2="240" y1="170" y2="170"/><rect class="bar" style="--d:0.1s" x="14" y="134" width="30" height="36" rx="6"/><rect class="bar" style="--d:0.25s" x="60" y="114" width="30" height="56" rx="6"/><rect class="bar" style="--d:0.4s" x="106" y="120" width="30" height="50" rx="6"/><rect class="bar" style="--d:0.5499999999999999s" x="152" y="86" width="30" height="84" rx="6"/><rect class="bar" style="--d:0.7s" x="198" y="58" width="30" height="112" rx="6"/><path class="line" pathLength="1" d="M29 118 L75 96 L121 104 L167 66 L213 30"/><circle class="ring" cx="213" cy="30" r="15"/><g class="coin"><circle cx="213" cy="30" r="15" fill="#fde047"/><text x="213" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">Rp</text></g></svg><b>MyBank</b><span>Menabung sedikit demi sedikit</span></div>
 
 
   <!-- Overlay Kilatan Halus saat Ganti Tema -->
@@ -2633,5 +2643,27 @@ button:active{scale:.96;transition:scale .08s}
   </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
 <script>addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});</script>
+<style>
+#news{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif}
+#news>div{background:#fff;color:#111;border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #111;width:100%;max-width:340px;padding:22px;animation:nIn .5s cubic-bezier(.34,1.4,.64,1) both}
+#news h2{margin:0;font-size:20px;font-weight:800}
+#news small{display:block;color:#555;margin:4px 0 12px;font-size:12px}
+#news ul{margin:0 0 16px;padding-left:18px;list-style:disc;font-size:14px;line-height:1.6}
+#news button{width:100%;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;font-size:15px}
+@keyframes nIn{from{opacity:0;transform:translateY(40px) scale(.92)}}
+</style>
+<div id="news" role="dialog" aria-modal="true"><div>
+<h2>Pembaruan terbaru 🎉</h2>
+<small>Versi 1.1 · 26 Desember 2026, 22.51 WIB</small>
+<ul><li>Animasi masuk baru berupa grafik bergerak</li><li>Pemberitahuan "Yang baru" setiap ada pembaruan</li></ul>
+<button type="button">Mengerti</button>
+</div></div>
+<script>(function(){
+var V='1.1',K='mybank_seen_version',n=document.getElementById('news'),seen;
+try{seen=localStorage.getItem(K)}catch(e){}
+if(seen===V)return;
+setTimeout(function(){n.style.display='flex'},4200);
+n.querySelector('button').onclick=function(){n.style.display='none';try{localStorage.setItem(K,V)}catch(e){}};
+})();</script>
 </body>
 </html>
