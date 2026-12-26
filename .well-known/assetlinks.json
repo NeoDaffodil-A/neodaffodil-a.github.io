@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.neodaffodil_a.twa",
+        "sha256_cert_fingerprints": ["3D:70:02:80:EC:4E:2E:E1:5A:68:68:4C:CA:F1:A5:C6:70:FA:2E:71:EF:F1:18:4B:01:20:C3:7D:BA:09:CC:87"]
+      }
+    }]
