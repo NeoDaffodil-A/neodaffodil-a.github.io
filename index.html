@@ -642,20 +642,127 @@
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
 <script>addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});</script>
 
-<div id="news" role="dialog" aria-modal="true"><div>
-<h2>Pembaruan terbaru 🎉</h2>
-<small>Versi 1.3 · 27 Desember 2026</small>
-<ul><li>Penyesuaian Double Intro: intro masuk di dalam aplikasi dihapus</li></ul>
-<small><b>Sebelumnya (1.2):</b> tema Cute baru (boneka beruang, kelinci, stroberi), file tampilan dan fungsi dipisah</small><br>
-<small><b>Sebelumnya (1.1):</b> animasi masuk grafik bergerak, pemberitahuan "Yang baru"</small>
-<button type="button">Mengerti</button>
-</div></div>
+<div id="news" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+  <div class="news-dialog">
+    <div class="google-stripe"></div>
+    <div class="news-top-accent"></div>
+
+    <div class="news-header">
+      <div class="news-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.8a2 2 0 001.3 1.3L21 12l-5.8 1.9a2 2 0 00-1.3 1.3L12 21l-1.9-5.8a2 2 0 00-1.3-1.3L3 12l5.8-1.9a2 2 0 001.3-1.3L12 3z"/>
+        </svg>
+      </div>
+      <div class="news-heading-group">
+        <div class="news-eyebrow">Informasi Pembaruan</div>
+        <h2 id="newsTitle" class="news-title">Apa yang Baru di MyBank</h2>
+        <div class="news-meta">
+          <span class="news-ver-pill">v1.4</span>
+          <span>27 Desember 2026</span>
+        </div>
+      </div>
+      <button type="button" id="newsBtnClose" class="news-close" aria-label="Tutup pemberitahuan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="news-body thin-scroll">
+      <section class="news-latest" aria-label="Pembaruan versi 1.4">
+        <div class="news-latest-top">
+          <span class="news-badge-new">Terbaru</span>
+          <span class="news-latest-date">Versi 1.4 · 27 Des 2026</span>
+        </div>
+        <ul class="news-list">
+          <li>
+            <span class="news-bullet" aria-hidden="true"></span>
+            <span>UI notifikasi informasi pembaruan diperbarui agar lebih profesional dan otomatis mengikuti 4 tema aktif.</span>
+          </li>
+          <li>
+            <span class="news-bullet" aria-hidden="true"></span>
+            <span>Tipografi adaptif tema (<span class="news-code">display</span>, <span class="news-code">body</span>, dan <span class="news-code">mono</span>) agar lebih rapi dan nyaman dibaca.</span>
+          </li>
+          <li>
+            <span class="news-bullet" aria-hidden="true"></span>
+            <span>Susunan <em>timeline</em> riwayat versi yang lebih terstruktur dan mudah digulir di layar HP.</span>
+          </li>
+          <li>
+            <span class="news-bullet" aria-hidden="true"></span>
+            <span>Optimalisasi cache offline (<span class="news-code">sw.js</span> v5) serta pembersihan sisa CSS intro yang tidak terpakai.</span>
+          </li>
+        </ul>
+      </section>
+
+      <div>
+        <div class="news-section-head">Riwayat Sebelumnya</div>
+        <div class="news-timeline">
+          <div class="news-tl-item">
+            <div class="news-tl-meta">
+              <span>Versi 1.3</span>
+              <span class="news-tl-date">· 27 Des 2026</span>
+            </div>
+            <p class="news-tl-desc">Penyesuaian Double Intro: intro masuk di dalam aplikasi dihapus.</p>
+          </div>
+          <div class="news-tl-item">
+            <div class="news-tl-meta">
+              <span>Versi 1.2</span>
+              <span class="news-tl-date">· 26 Des 2026</span>
+            </div>
+            <p class="news-tl-desc">Tema Cute baru (boneka beruang, kelinci, stroberi), file tampilan dan fungsi dipisah.</p>
+          </div>
+          <div class="news-tl-item">
+            <div class="news-tl-meta">
+              <span>Versi 1.1</span>
+            </div>
+            <p class="news-tl-desc">Animasi masuk grafik bergerak, pemberitahuan "Yang baru".</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-footer">
+      <button type="button" id="newsBtnOk" class="news-btn">Mengerti</button>
+      <p class="news-hint">Tampil sekali untuk setiap pembaruan versi.</p>
+    </div>
+  </div>
+</div>
 <script>(function(){
-var V='1.3',K='mybank_seen_version',n=document.getElementById('news'),seen;
-try{seen=localStorage.getItem(K)}catch(e){}
-if(seen===V)return;
-setTimeout(function(){n.style.display='flex'},500);
-n.querySelector('button').onclick=function(){n.style.display='none';try{localStorage.setItem(K,V)}catch(e){}};
+  var V='1.4', K='mybank_seen_version', n=document.getElementById('news'), seen;
+  if(!n) return;
+  try { seen=localStorage.getItem(K); } catch(e) {}
+  if(seen===V) return;
+  var closed=false;
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onKey(e){ if(e.key==='Escape') closeNews(); }
+  function closeNews(){
+    if(closed) return;
+    closed=true;
+    document.removeEventListener('keydown', onKey);
+    try { localStorage.setItem(K, V); } catch(e) {}
+    if(reduce){
+      n.classList.remove('is-open','is-closing');
+      n.style.display='none';
+      return;
+    }
+    n.classList.add('is-closing');
+    setTimeout(function(){
+      n.classList.remove('is-open','is-closing');
+      n.style.display='none';
+    }, 180);
+  }
+  setTimeout(function(){
+    if(closed) return;
+    n.style.display='flex';
+    n.classList.add('is-open');
+    document.addEventListener('keydown', onKey);
+  }, 450);
+  var ok=document.getElementById('newsBtnOk');
+  var cls=document.getElementById('newsBtnClose');
+  if(ok) ok.onclick=closeNews;
+  if(cls) cls.onclick=closeNews;
+  n.addEventListener('click', function(e){ if(e.target===n) closeNews(); });
 })();</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-const CACHE='mybank-v4';
-const LOCAL=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
+const CACHE='mybank-v5';
+const LOCAL=['./','index.html','style.css','app.js','manifest.json','icon-192.png','icon-512.png'];
 const CDN=['cdn.tailwindcss.com','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(CACHE);
