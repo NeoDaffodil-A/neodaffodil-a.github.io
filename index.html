@@ -20,7 +20,6 @@
 
 </head>
 <body>
-<div id="splash" onclick="this.remove()"><svg viewBox="0 0 240 180" aria-hidden="true"><line class="g" x1="0" x2="240" y1="50" y2="50"/><line class="g" x1="0" x2="240" y1="90" y2="90"/><line class="g" x1="0" x2="240" y1="130" y2="130"/><line class="g" x1="0" x2="240" y1="170" y2="170"/><rect class="bar" style="--d:0.1s" x="14" y="134" width="30" height="36" rx="6"/><rect class="bar" style="--d:0.25s" x="60" y="114" width="30" height="56" rx="6"/><rect class="bar" style="--d:0.4s" x="106" y="120" width="30" height="50" rx="6"/><rect class="bar" style="--d:0.5499999999999999s" x="152" y="86" width="30" height="84" rx="6"/><rect class="bar" style="--d:0.7s" x="198" y="58" width="30" height="112" rx="6"/><path class="line" pathLength="1" d="M29 118 L75 96 L121 104 L167 66 L213 30"/><circle class="ring" cx="213" cy="30" r="15"/><g class="coin"><circle cx="213" cy="30" r="15" fill="#fde047"/><text x="213" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">Rp</text></g></svg><b>MyBank</b><span>Menabung sedikit demi sedikit</span></div>
 
 
   <!-- Overlay Kilatan Halus saat Ganti Tema -->
@@ -645,16 +644,17 @@
 
 <div id="news" role="dialog" aria-modal="true"><div>
 <h2>Pembaruan terbaru 🎉</h2>
-<small>Versi 1.2 · 26 Desember 2026</small>
-<ul><li>Tema Cute baru: boneka beruang, kelinci, dan stroberi</li><li>File tampilan dan fungsi dipisah</li></ul>
+<small>Versi 1.3 · 27 Desember 2026</small>
+<ul><li>Penyesuaian Double Intro: intro masuk di dalam aplikasi dihapus</li></ul>
+<small><b>Sebelumnya (1.2):</b> tema Cute baru (boneka beruang, kelinci, stroberi), file tampilan dan fungsi dipisah</small><br>
 <small><b>Sebelumnya (1.1):</b> animasi masuk grafik bergerak, pemberitahuan "Yang baru"</small>
 <button type="button">Mengerti</button>
 </div></div>
 <script>(function(){
-var V='1.2',K='mybank_seen_version',n=document.getElementById('news'),seen;
+var V='1.3',K='mybank_seen_version',n=document.getElementById('news'),seen;
 try{seen=localStorage.getItem(K)}catch(e){}
 if(seen===V)return;
-setTimeout(function(){n.style.display='flex'},4200);
+setTimeout(function(){n.style.display='flex'},500);
 n.querySelector('button').onclick=function(){n.style.display='none';try{localStorage.setItem(K,V)}catch(e){}};
 })();</script>
 </body>
