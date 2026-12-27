@@ -657,7 +657,7 @@
         <div class="news-eyebrow">Informasi Pembaruan</div>
         <h2 id="newsTitle" class="news-title">Apa yang Baru di MyBank</h2>
         <div class="news-meta">
-          <span class="news-ver-pill">v1.4</span>
+          <span class="news-ver-pill">v1.5</span>
           <span>27 Desember 2026</span>
         </div>
       </div>
@@ -670,27 +670,27 @@
     </div>
 
     <div class="news-body thin-scroll">
-      <section class="news-latest" aria-label="Pembaruan versi 1.4">
+      <section class="news-latest" aria-label="Pembaruan versi 1.5">
         <div class="news-latest-top">
           <span class="news-badge-new">Terbaru</span>
-          <span class="news-latest-date">Versi 1.4 · 27 Des 2026</span>
+          <span class="news-latest-date">Versi 1.5 · 27 Des 2026</span>
         </div>
         <ul class="news-list">
           <li>
             <span class="news-bullet" aria-hidden="true"></span>
-            <span>UI notifikasi informasi pembaruan diperbarui agar lebih profesional dan otomatis mengikuti 4 tema aktif.</span>
+            <span>Tema <strong>Default</strong> diringankan: animasi grid latar diganti pola kotak statis tajam tanpa membebani CPU/GPU ponsel.</span>
           </li>
           <li>
             <span class="news-bullet" aria-hidden="true"></span>
-            <span>Tipografi adaptif tema (<span class="news-code">display</span>, <span class="news-code">body</span>, dan <span class="news-code">mono</span>) agar lebih rapi dan nyaman dibaca.</span>
+            <span>Tema <strong>Profesional</strong> jauh lebih ringan: menghapus <span class="news-code">backdrop-filter</span> pada kartu &amp; dock, <span class="news-code">background-attachment: fixed</span>, dan loop sheen hero—diganti obsidian pekat, kilau metalik statis, dan bayangan ramping.</span>
           </li>
           <li>
             <span class="news-bullet" aria-hidden="true"></span>
-            <span>Susunan <em>timeline</em> riwayat versi yang lebih terstruktur dan mudah digulir di layar HP.</span>
+            <span>Tema <strong>Cute</strong> tetap utuh (beruang, kelinci, stroberi, garis putus-putus) dengan pola polka dot statis dan radius blur bayangan yang lebih hemat performa.</span>
           </li>
           <li>
             <span class="news-bullet" aria-hidden="true"></span>
-            <span>Optimalisasi cache offline (<span class="news-code">sw.js</span> v5) serta pembersihan sisa CSS intro yang tidak terpakai.</span>
+            <span>Optimalisasi layar sentuh ponsel: menghapus blur latar modal, menonaktifkan efek tilt 3D/spotlight &amp; hover lengket di HP, memperbaiki bentrok <span class="news-code">scale</span> tombol, serta memperbarui cache offline (<span class="news-code">sw.js</span> v6).</span>
           </li>
         </ul>
       </section>
@@ -698,6 +698,13 @@
       <div>
         <div class="news-section-head">Riwayat Sebelumnya</div>
         <div class="news-timeline">
+          <div class="news-tl-item">
+            <div class="news-tl-meta">
+              <span>Versi 1.4</span>
+              <span class="news-tl-date">· 27 Des 2026</span>
+            </div>
+            <p class="news-tl-desc">UI notifikasi pembaruan adaptif 4 tema, tipografi rapi, timeline riwayat, cache sw.js v5, dan pembersihan sisa CSS intro.</p>
+          </div>
           <div class="news-tl-item">
             <div class="news-tl-meta">
               <span>Versi 1.3</span>
@@ -729,7 +736,7 @@
   </div>
 </div>
 <script>(function(){
-  var V='1.4', K='mybank_seen_version', n=document.getElementById('news'), seen;
+  var V='1.5', K='mybank_seen_version', n=document.getElementById('news'), seen;
   if(!n) return;
   try { seen=localStorage.getItem(K); } catch(e) {}
   if(seen===V) return;
